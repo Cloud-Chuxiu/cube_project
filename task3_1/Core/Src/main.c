@@ -89,31 +89,25 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
-  
-  
-
-  void Delay_us(uint16_t us)
-  {
-    HAL_StatusTypeDef HAL_TIM_Base_Start(TIM_HandleTypeDef*htim1);
-    __HAL_TIM_SetAutoreload(&htim1, us);
-    __HAL_TIM_SetCounter(&htim1,0);
-    HAL_TIM_Base_Start(&htim1); 
-    uint16_t counter = 0;  
-    while(counter != us)
-    {
-      counter = __HAL_TIM_GetCounter(&htim1);
-    }
-    HAL_TIM_Base_Stop(&htim1); 
-  }
-
+  HAL_TIM_Base_Start(&htim1);
+  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
+  __HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_1, 0);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    Delay_us(1000);
-    HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13); 
+    for(uint16_t i = 0;i < 1000;i++)
+    {
+      __HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_1, i);
+      HAL_Delay(2);
+    }
+    for(uint16_t i = 1000;i > 0;i--)
+    {
+      __HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_1, i);
+      HAL_Delay(2);
+    }
 
 
 

@@ -88,13 +88,15 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_GPIO_WritePin(GPIOA, ENA_Pin,GPIO_PIN_RESET);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    Servo_set(1,0.5,360); // 方向顺时针，转速0.5r/s,
+    while (1); //终止程序
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -144,12 +146,12 @@ void SystemClock_Config(void)
 
 /* USER CODE BEGIN 4 */
 
-//自定义电机 适用步进1.8°
-void Servo_set(uint8_t dir, float speed, float angle) // speed: r/s ; angle: deg
+//自定义电机 适用步进1.8°（1细分模式）
+void Servo_set(uint8_t dir, float speed, float angle) // speed: r/s ; angle: deg; dir: 1为顺时针，0为逆时针
 {
   if(dir == 1)
   {
-    HAL_GPIO_WritePin(GPIOA, DIR_Pin, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, DIR_Pin, GPIO_PIN_SET);
   }
   else if (dir == 0)
   {
@@ -158,7 +160,8 @@ void Servo_set(uint8_t dir, float speed, float angle) // speed: r/s ; angle: deg
   angle = angle / 1.8;
   uint16_t delay_ms = 0;
   delay_ms = 5 / speed;
-  for(int i = 0; i < (int)angle; i++)
+  uint16_t step = (uint16_t)angle;
+  for(int i = 0; i < step; i++)
   {
     HAL_GPIO_WritePin(GPIOA, PUL_Pin, GPIO_PIN_RESET);
     HAL_Delay(delay_ms / 2);

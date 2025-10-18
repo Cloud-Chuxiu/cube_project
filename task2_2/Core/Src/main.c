@@ -87,7 +87,7 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_GPIO_WritePin(GPIOA, ENA_Pin,GPIO_PIN_RESET);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -97,9 +97,10 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-
+    //1细分模式
+    //顺时针720°
     HAL_GPIO_WritePin(GPIOA, DIR_Pin, GPIO_PIN_SET);
-    for(int i = 0;i < 4 * 400;i++)
+    for(int i = 0;i < 1 * 400;i++)
     {
       HAL_GPIO_WritePin(GPIOA, PUL_Pin, GPIO_PIN_RESET);
       HAL_Delay(1);
@@ -107,8 +108,9 @@ int main(void)
       HAL_Delay(1);
     }
     HAL_Delay(500);
+    //逆时针360°
     HAL_GPIO_WritePin(GPIOA, DIR_Pin, GPIO_PIN_RESET);
-    for(int i = 0;i < 2 * 400;i++)
+    for(int i = 0;i < 400 / 2;i++)
     {
       HAL_GPIO_WritePin(GPIOA, PUL_Pin, GPIO_PIN_RESET);
       HAL_Delay(1);
