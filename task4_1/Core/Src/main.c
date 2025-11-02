@@ -57,7 +57,9 @@ void SystemClock_Config(void);
 /* USER CODE BEGIN 0 */
 uint8_t flag = 0;
 Motor_t motor;
+uint32_t encoder_cnt = 0;
 
+float round = 0;
 
 
 /* USER CODE END 0 */
@@ -107,7 +109,14 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    
+
+    if(flag)
+    {
+      encoder_cnt = __HAL_TIM_GET_COUNTER(&htim2);
+      round = (float) encoder_cnt / (13 * 2 * 30);
+      motor->motor_pospid.actual_angle = round;
+      positionServo(2.00,motor);
+    }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
