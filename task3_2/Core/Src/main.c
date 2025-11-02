@@ -90,8 +90,8 @@ int main(void)
   MX_TIM1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  HAL_GPIO_WritePin(GPIOA, ENA_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(GPIOA, DIR_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, ENA_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, DIR_Pin, GPIO_PIN_RESET);
   timer_init();
   /* USER CODE END 2 */
 
@@ -100,9 +100,9 @@ int main(void)
   while (1)
   {
     HAL_GPIO_WritePin(GPIOA,PUL_Pin, GPIO_PIN_RESET);
-    delay_us(50);
+    delay_us(200);
     HAL_GPIO_WritePin(GPIOA,PUL_Pin, GPIO_PIN_SET);    
-    delay_us(50);
+    delay_us(200);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -150,7 +150,13 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+    if(htim->Instance == TIM1)
+    {
+        HAL_GPIO_TogglePin(GPIOA,DIR_Pin);
+    }
+}
 /* USER CODE END 4 */
 
 /**

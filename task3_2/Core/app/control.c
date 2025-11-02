@@ -16,13 +16,9 @@ void delay_us(uint16_t us)
 
 void timer_init()
 {
-    HAL_TIM_Base_Start(&htim1);
+    __HAL_TIM_SetAutoreload(&htim1,10000-1);
+    __HAL_TIM_SetCounter(&htim1,0);
+    HAL_TIM_Base_Start_IT(&htim1);
 }
 
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
-    if(htim->Instance == TIM1)
-    {
-        HAL_GPIO_TogglePin(GPIOA,DIR_Pin);
-    }
-}
+
