@@ -29,3 +29,4 @@ typedef struct {
 
 void Motor_Init(Motor_t *motor);
 void Motor_Enable(Motor_t *motor);
+void positionServo(float ref, Motor_t *motor);

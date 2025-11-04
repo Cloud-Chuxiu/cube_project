@@ -59,7 +59,7 @@ uint8_t flag = 0;
 Motor_t motor;
 uint32_t encoder_cnt = 0;
 
-float round = 0;
+float round_mot = 0;
 
 
 /* USER CODE END 0 */
@@ -103,6 +103,12 @@ int main(void)
   HAL_TIM_Encoder_Start(&htim2,TIM_CHANNEL_1);
   HAL_TIM_Encoder_Start(&htim2,TIM_CHANNEL_2);
   
+  HAL_GPIO_WritePin(GPIOA, STBY_Pin, 1);
+  HAL_GPIO_WritePin(GPIOA, AIN1_Pin, 0);
+  HAL_GPIO_WritePin(GPIOA, AIN2_Pin, 1);
+
+  Motor_Init(&motor);
+  
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -113,9 +119,10 @@ int main(void)
     if(flag)
     {
       encoder_cnt = __HAL_TIM_GET_COUNTER(&htim2);
-      round = (float) encoder_cnt / (13 * 2 * 30);
-      motor->motor_pospid.actual_angle = round;
-      positionServo(2.00,motor);
+      round_mot = (float) encoder_cnt / (13 * 2 * 30);
+      motor.actual_angle = round_mot;
+      positionServo(2.00,&motor);
+      flag = 0;
     }
     /* USER CODE END WHILE */
 

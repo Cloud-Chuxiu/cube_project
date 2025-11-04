@@ -3,7 +3,7 @@
 void PID_init(PID_t *pid)
 {
     pid->KP = 4.0;
-    pid->KI = 4.4;
+    pid->KI = 2.0;
     pid->KD = 0.8;
     pid->fdb = 0;
     pid->ref = 0;
@@ -12,7 +12,7 @@ void PID_init(PID_t *pid)
     pid->error[0] = 0;
     pid->error[1] = 0;
     pid->output = 0;
-    pid->outputMax = 1000;
+    pid->outputMax = 400;
     pid->outputMin = 0;
  
 }

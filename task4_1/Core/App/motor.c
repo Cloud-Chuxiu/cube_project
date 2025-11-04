@@ -34,9 +34,36 @@ void positionServo(float ref, Motor_t *motor)
 {
     motor->motor_pospid.ref = ref;
     motor->motor_pospid.fdb = motor->actual_angle;
-    PID_Calc(motor->motor_pospid);
+    PID_Calc(&motor->motor_pospid);
 
     motor->motor_speedpid.ref = motor->motor_pospid.output;
     motor->motor_pospid.fdb = motor->actual_speed;
-    PID_Calc(motor->motor_speedpid);
+    PID_Calc(&motor->motor_speedpid);
+    
+    if(motor->motor_speedpid.output > 0)
+    {
+        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1 ,motor->motor_speedpid.output);
+    }
+    if(motor->motor_speedpid.output < 0)
+    {
+        HAL_GPIO_TogglePin(GPIOA, AIN1_Pin);
+        HAL_GPIO_TogglePin(GPIOA, AIN2_Pin);
+        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1 ,-motor->motor_speedpid.output);
+    }
+    float
 }
+
+float get_angle(float pre_angle, uint8_t dir)
+{
+    uint32_t raw_angle = __HAL_TIM_GET_COUNTER(&htim2);
+    uint32_t d_angle = raw_angle - (uint32_t)pre_angle;
+    if(dir == CLOCKWISE)
+    {
+        pre_angle += d_angle;
+    }
+    else if(dir == ANTI_CLOCKWISE)
+    {
+        pre_angle -= d_angle;
+    }
+}
+
