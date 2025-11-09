@@ -116,13 +116,10 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-
-    if(flag)
-    {
-      motor.actual_angle = get_angle(motor.actual_angle,motor.motor_dir);
-      positionServo(2.00,&motor);
-      flag = 0;
-    }
+    //设置角度
+    angle_ctrl(&motor, 2.00);
+    //结束
+    while(1);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -175,7 +172,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
   if(htim->Instance == TIM1)
   {
-    flag = 1;
+      motor.pid_flag = 1;
   }
 }
 

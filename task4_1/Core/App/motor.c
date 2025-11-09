@@ -123,3 +123,39 @@ float get_speed(float pre_angle)
     speed = d_angle/(30 * 13 * 2) / 0.01;
     return speed;
 }
+
+void angle_ctrl(Motor_t *motor, float angle) //角度控制
+{
+    while(1)
+    {
+        if(motor->pid_flag)
+        {
+            motor->actual_angle = get_angle(motor->actual_angle,motor->motor_dir); //获取实时角度
+            positionServo(angle ,motor);
+            motor->pid_flag = 0;
+            //终止PID
+            if(motor->motor_pospid.output == 0)
+            {
+                return;
+            }
+        }
+    }
+}
+
+void speed_ctrl(Motor_t *motor,float speed) //速度控制
+{
+    while(1)
+    {
+        if(motor->pid_flag)
+        {
+            motor->actual_angle = get_angle(motor->actual_angle,motor->motor_dir); //获取角度
+            speedServo(speed, motor);
+            motor->pid_flag = 0;
+            //终止pid
+            if(motor->motor_speedpid.output == 0)
+            {
+                return;
+            }
+        }
+    }
+}

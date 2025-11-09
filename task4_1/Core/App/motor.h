@@ -8,8 +8,8 @@
 
 
 typedef struct {
-    uint8_t motor_dir;
-    uint8_t pid_flag;
+    uint8_t motor_dir; //电机方向
+    uint8_t pid_flag;  
     uint8_t speed_flag;
     uint8_t is_enable;
     uint16_t dutyfactor;
@@ -33,5 +33,7 @@ void positionServo(float ref, Motor_t *motor);
 float get_angle(float pre_angle, uint8_t dir);
 void dir_set(Motor_t *motor);
 float get_speed(float pre_angle);
+void angle_ctrl(Motor_t *motor, float angle); //角度控制
+void speed_ctrl(Motor_t *motor,float speed); //速度控制
 
 
