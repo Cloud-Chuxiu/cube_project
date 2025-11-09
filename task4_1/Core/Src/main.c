@@ -19,11 +19,13 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "tim.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "motor.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -95,6 +97,7 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM1_Init();
   MX_TIM2_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   //定时器使能
   HAL_TIM_Base_Start_IT(&htim1);
@@ -103,9 +106,7 @@ int main(void)
   HAL_TIM_Encoder_Start(&htim2,TIM_CHANNEL_1);
   HAL_TIM_Encoder_Start(&htim2,TIM_CHANNEL_2);
   
-  HAL_GPIO_WritePin(GPIOA, STBY_Pin, 1);
-  HAL_GPIO_WritePin(GPIOA, AIN1_Pin, 0);
-  HAL_GPIO_WritePin(GPIOA, AIN2_Pin, 1);
+  
 
   Motor_Init(&motor);
   
@@ -118,9 +119,7 @@ int main(void)
 
     if(flag)
     {
-      encoder_cnt = __HAL_TIM_GET_COUNTER(&htim2);
-      round_mot = (float) encoder_cnt / (13 * 2 * 30);
-      motor.actual_angle = round_mot;
+      motor.actual_angle = get_angle(motor.actual_angle,motor.motor_dir);
       positionServo(2.00,&motor);
       flag = 0;
     }

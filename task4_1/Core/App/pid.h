@@ -2,6 +2,7 @@
 #include "gpio.h"
 #include "math.h"
 #include "tim.h"
+#include "stdio.h"
 typedef struct{
     float KP;
     float KI;
