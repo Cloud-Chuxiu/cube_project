@@ -105,6 +105,7 @@ int main(void)
   {
     /* USER CODE END WHILE */
     int aaa = 0;
+    int b = 0;
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
